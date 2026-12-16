@@ -27,6 +27,7 @@ export default function InquiryDrawer() {
   const [preferredDate, setPreferredDate] = useState('');
   const [seats, setSeats] = useState('1');
   const [notes, setNotes] = useState('');
+  const [website, setWebsite] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [referenceCode, setReferenceCode] = useState<string | null>(null);
@@ -79,7 +80,8 @@ export default function InquiryDrawer() {
       name,
       email,
       contactHandle: contactHandle || undefined,
-      notes
+      notes,
+      website
     };
 
     const summaryText = [
@@ -130,18 +132,12 @@ export default function InquiryDrawer() {
             : payload.kind === 'workshop'
               ? 'WKS'
               : 'COL';
-        const fallbackRef = `IU-${prefix}-${Math.floor(1000 + Math.random() * 9000)}`;
-        try {
-          const existing = JSON.parse(
-            localStorage.getItem('iu_studio_briefs') || '[]'
-          ) as unknown[];
-          localStorage.setItem(
-            'iu_studio_briefs',
-            JSON.stringify([{ referenceCode: fallbackRef, ...payload }, ...existing])
-          );
-        } catch {
-          /* ignore storage errors */
-        }
+        const bytes = new Uint8Array(3);
+        crypto.getRandomValues(bytes);
+        const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0'))
+          .join('')
+          .toUpperCase();
+        const fallbackRef = `IU-${prefix}-${hex}`;
         setSavedMode('draft');
         setSubmittedSummary(summaryText);
         setReferenceCode(fallbackRef);
@@ -241,6 +237,16 @@ export default function InquiryDrawer() {
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="mt-8 flex flex-1 flex-col gap-5">
+            <input
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              value={website}
+              onChange={(e) => setWebsite(e.target.value)}
+              className="hidden"
+            />
             {error ? (
               <div className="border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-900">
                 {error}

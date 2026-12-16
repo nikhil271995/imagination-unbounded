@@ -1,4 +1,5 @@
 import 'server-only';
+import { randomBytes, randomUUID } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import postgres from 'postgres';
@@ -26,10 +27,12 @@ export interface StoredInquiry extends InquiryInput {
   storage: 'postgres' | 'local';
 }
 
-const LOCAL_FILE = resolve(process.cwd(), '.data', 'inquiries.json');
+const LOCAL_DIR = resolve(process.cwd(), '.data');
+const LOCAL_FILE = resolve(LOCAL_DIR, 'inquiries.json');
 
 let pgClient: ReturnType<typeof postgres> | null = null;
 let tableReady = false;
+let localWriteQueue: Promise<void> = Promise.resolve();
 
 function getSql() {
   const url = process.env.DATABASE_URL;
@@ -66,8 +69,8 @@ async function ensureTable(sql: ReturnType<typeof postgres>) {
 
 function makeReferenceCode(kind: InquiryKind): string {
   const prefix = kind === 'commission' ? 'COM' : kind === 'workshop' ? 'WKS' : 'COL';
-  const rand = Math.floor(1000 + Math.random() * 9000);
-  return `IU-${prefix}-${rand}`;
+  const token = randomBytes(3).toString('hex').toUpperCase();
+  return `IU-${prefix}-${token}`;
 }
 
 export async function saveInquiry(input: InquiryInput): Promise<StoredInquiry> {
@@ -110,22 +113,29 @@ export async function saveInquiry(input: InquiryInput): Promise<StoredInquiry> {
     }
   }
 
-  await mkdir(resolve(process.cwd(), '.data'), { recursive: true });
-  let existing: StoredInquiry[] = [];
-  try {
-    const raw = await readFile(LOCAL_FILE, 'utf-8');
-    existing = JSON.parse(raw) as StoredInquiry[];
-  } catch {
-    existing = [];
-  }
   const record: StoredInquiry = {
     ...input,
-    id: crypto.randomUUID(),
+    id: randomUUID(),
     referenceCode,
     createdAt,
     storage: 'local'
   };
-  existing.unshift(record);
-  await writeFile(LOCAL_FILE, JSON.stringify(existing.slice(0, 500), null, 2));
+
+  localWriteQueue = localWriteQueue.then(async () => {
+    await mkdir(LOCAL_DIR, { recursive: true, mode: 0o700 });
+    let existing: StoredInquiry[] = [];
+    try {
+      const raw = await readFile(LOCAL_FILE, 'utf-8');
+      existing = JSON.parse(raw) as StoredInquiry[];
+    } catch {
+      existing = [];
+    }
+    existing.unshift(record);
+    await writeFile(LOCAL_FILE, JSON.stringify(existing.slice(0, 500), null, 2), {
+      mode: 0o600
+    });
+  });
+
+  await localWriteQueue;
   return record;
 }

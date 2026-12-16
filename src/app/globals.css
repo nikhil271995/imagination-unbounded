@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --canvas: #f7f7f4;
+  --forest: #11221c;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  background-color: var(--canvas);
+  color: var(--forest);
+  font-feature-settings: 'kern', 'liga';
+}
+
+::selection {
+  background-color: #23476b;
+  color: #f7f7f4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

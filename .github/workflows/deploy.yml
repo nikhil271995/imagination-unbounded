@@ -25,10 +25,10 @@ jobs:
           git fetch --depth=1 origin "${{ github.sha }}"
           git checkout FETCH_HEAD
 
-      - name: Setup Node (latest)
+      - name: Setup Node (latest LTS)
         uses: actions/setup-node@v4
         with:
-          node-version: "node"
+          node-version: "lts/*"
 
       - name: Install dependencies
         run: npm install --legacy-peer-deps --no-audit --no-fund

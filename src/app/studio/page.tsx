@@ -159,8 +159,8 @@ export default function StudioPage() {
               dark: false
             },
             {
-              title: 'Social Avatar',
-              note: 'Borderless badge · SVG',
+              title: 'Stacked Lockup',
+              note: 'Centered vertical · SVG',
               file: '/brand/logo-monogram-seal.svg',
               dark: false
             }

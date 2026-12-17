@@ -159,8 +159,8 @@ export default function StudioPage() {
               dark: false
             },
             {
-              title: 'Atelier Seal',
-              note: 'Packaging & stamps · SVG',
+              title: 'Social Avatar',
+              note: 'Borderless badge · SVG',
               file: '/brand/logo-monogram-seal.svg',
               dark: false
             }

@@ -128,13 +128,13 @@ export default function StudioPage() {
               Brand Identity · Official Vector Marks
             </p>
             <h2 className="mt-2 font-display text-3xl text-forest">
-              The Single-Stroke Bloom
+              Imagination Unbounded
             </h2>
           </div>
           <p className="max-w-md text-sm text-slate">
-            Built around three double-loaded brush petals and an unbroken
-            calyx ribbon—available as crisp SVG marks for press, packaging, and
-            collaborations.
+            Multi-pigment double-loaded brush petals paired with an unbroken
+            flourish—available as clean SVG marks for web, packaging, and
+            press.
           </p>
         </div>
 
@@ -160,7 +160,7 @@ export default function StudioPage() {
             },
             {
               title: 'Atelier Seal',
-              note: 'Packaging & certificates · SVG',
+              note: 'Packaging & stamps · SVG',
               file: '/brand/logo-monogram-seal.svg',
               dark: false
             }

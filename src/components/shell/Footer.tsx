@@ -12,7 +12,7 @@ export default function Footer() {
     <footer className="border-t border-hairline bg-forest text-canvas">
       <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-12">
         <div className="md:col-span-5">
-          <MaisonLogo variant="dark" showSubtitle />
+          <MaisonLogo variant="dark" />
           <p className="mt-5 font-display text-3xl leading-snug md:text-4xl">
             Botanical gouache originals, heirloom commissions &amp; intimate
             studio workshops.

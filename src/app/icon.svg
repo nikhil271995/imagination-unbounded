@@ -1,17 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Imagination Unbounded">
   <title>Imagination Unbounded</title>
   <defs>
-    <linearGradient id="ico-c" x1="48" y1="74" x2="68" y2="14" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#C85A44" />
-      <stop offset="100%" stop-color="#F7E3C6" />
+    <linearGradient id="ico-c" x1="52" y1="74" x2="66" y2="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C92A35" />
+      <stop offset="52%" stop-color="#ED553B" />
+      <stop offset="100%" stop-color="#FCD35A" />
     </linearGradient>
-    <linearGradient id="ico-l" x1="56" y1="76" x2="22" y2="27" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#3E8F73" />
-      <stop offset="100%" stop-color="#F4F5F0" />
+    <linearGradient id="ico-l" x1="55" y1="75" x2="22" y2="27" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#BA2530" />
+      <stop offset="100%" stop-color="#FDE06B" />
     </linearGradient>
-    <linearGradient id="ico-r" x1="64" y1="76" x2="98" y2="27" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#4A7CA8" />
-      <stop offset="100%" stop-color="#F4F5F0" />
+    <linearGradient id="ico-r" x1="65" y1="75" x2="98" y2="27" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C82A34" />
+      <stop offset="100%" stop-color="#FDE273" />
+    </linearGradient>
+    <linearGradient id="ico-g" x1="22" y1="93" x2="98" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#399968" />
+      <stop offset="100%" stop-color="#A8DFAC" />
+    </linearGradient>
+    <linearGradient id="ico-o" x1="26" y1="98" x2="93" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DE5D23" />
+      <stop offset="100%" stop-color="#FCC668" />
     </linearGradient>
   </defs>
   <rect width="64" height="64" fill="#11221C" />
@@ -19,9 +28,9 @@
     <path d="M60 14 C69 27, 75 46, 63 72 C61.5 75, 58.5 75, 57 72 C45 46, 51 27, 60 14 Z" fill="url(#ico-c)" />
     <path d="M54 76 C31 71, 16 51, 24 27 C34 33, 47 50, 56 72 C56.8 74.2, 55.8 76.4, 54 76 Z" fill="url(#ico-l)" />
     <path d="M66 76 C89 71, 104 51, 96 27 C86 33, 73 50, 64 72 C63.2 74.2, 64.2 76.4, 66 76 Z" fill="url(#ico-r)" />
-    <path d="M44 77 C30 78, 19 72, 14 63 C25 65, 36 69, 46 75 C47 75.7, 45.8 77.1, 44 77 Z" fill="#87C7AC" />
-    <path d="M76 77 C90 78, 101 72, 106 63 C95 65, 84 69, 74 75 C73 75.7, 74.2 77.1, 76 77 Z" fill="#87C7AC" />
-    <path d="M22 93 C35 83, 49 85, 60 91 C71 97, 85 98, 98 88 C86 102, 72 101, 60 94 C48 87, 34 88, 22 93 Z" fill="#F4F5F0" />
-    <path d="M26 98 C39 103, 50 97, 60 91 C70 85, 81 82, 93 86 C82 86, 71 89, 60 94 C49 99, 37 104, 26 98 Z" fill="#E79E68" opacity="0.92" />
+    <path d="M44 77 C30 78, 19 72, 14 63 C25 65, 36 69, 46 75 C47 75.7, 45.8 77.1, 44 77 Z" fill="url(#ico-l)" />
+    <path d="M76 77 C90 78, 101 72, 106 63 C95 65, 84 69, 74 75 C73 75.7, 74.2 77.1, 76 77 Z" fill="url(#ico-r)" />
+    <path d="M22 93 C35 83, 49 85, 60 91 C71 97, 85 98, 98 88 C86 102, 72 101, 60 94 C48 87, 34 88, 22 93 Z" fill="url(#ico-g)" />
+    <path d="M26 98 C39 103, 50 97, 60 91 C70 85, 81 82, 93 86 C82 86, 71 89, 60 94 C49 99, 37 104, 26 98 Z" fill="url(#ico-o)" opacity="0.94" />
   </g>
 </svg>

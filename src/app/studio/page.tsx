@@ -1,8 +1,12 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Mail } from 'lucide-react';
-import { PRACTICE_CITIES, STUDIO_PROCESS_IMAGE } from '@/lib/catalog';
+import { ArrowRight, Download, Mail } from 'lucide-react';
+import {
+  PRACTICE_CITIES,
+  STUDIO_PROCESS_IMAGE,
+  studioAsset
+} from '@/lib/catalog';
 
 export const metadata: Metadata = {
   title: 'The Studio & Artist',
@@ -115,6 +119,89 @@ export default function StudioPage() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section className="mt-16 border-t border-hairline pt-12">
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <p className="font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-cobalt">
+              Brand Identity · Official Vector Marks
+            </p>
+            <h2 className="mt-2 font-display text-3xl text-forest">
+              The Single-Stroke Bloom
+            </h2>
+          </div>
+          <p className="max-w-md text-sm text-slate">
+            Built around three double-loaded brush petals and an unbroken
+            calyx ribbon—available as crisp SVG marks for press, packaging, and
+            collaborations.
+          </p>
+        </div>
+
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            {
+              title: 'Primary Emblem',
+              note: 'Light surfaces · SVG',
+              file: '/brand/logo-mark.svg',
+              dark: false
+            },
+            {
+              title: 'Inverse Emblem',
+              note: 'Dark surfaces · SVG',
+              file: '/brand/logo-mark-inverse.svg',
+              dark: true
+            },
+            {
+              title: 'Horizontal Lockup',
+              note: 'Headers & press · SVG',
+              file: '/brand/logo-horizontal.svg',
+              dark: false
+            },
+            {
+              title: 'Atelier Seal',
+              note: 'Packaging & certificates · SVG',
+              file: '/brand/logo-monogram-seal.svg',
+              dark: false
+            }
+          ].map((item) => (
+            <div
+              key={item.title}
+              className="flex flex-col justify-between border border-hairline bg-white"
+            >
+              <div
+                className={`flex h-44 items-center justify-center p-6 ${
+                  item.dark ? 'bg-forest' : 'bg-canvas'
+                }`}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={studioAsset(item.file)}
+                  alt={item.title}
+                  className="max-h-28 w-auto object-contain"
+                />
+              </div>
+              <div className="flex items-center justify-between border-t border-hairline px-5 py-4">
+                <div>
+                  <p className="font-display text-xl text-forest">
+                    {item.title}
+                  </p>
+                  <p className="font-mono text-[0.625rem] uppercase tracking-[0.14em] text-slate">
+                    {item.note}
+                  </p>
+                </div>
+                <a
+                  href={studioAsset(item.file)}
+                  download
+                  aria-label={`Download ${item.title} SVG`}
+                  className="inline-flex h-9 w-9 items-center justify-center border border-hairline text-forest transition hover:border-forest hover:bg-forest hover:text-canvas"
+                >
+                  <Download className="h-4 w-4" />
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
       </section>
     </div>
   );

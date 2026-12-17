@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 120" fill="none" role="img" aria-label="Imagination Unbounded — One-Stroke Botanical Atelier">
+  <title>Imagination Unbounded</title>
+  <g transform="translate(8, 6) scale(0.9)">
+    <path d="M60 14 C69 27, 75 46, 63 72 C61.5 75, 58.5 75, 57 72 C45 46, 51 27, 60 14 Z" fill="#11221C" />
+    <path d="M54 76 C31 71, 16 51, 24 27 C34 33, 47 50, 56 72 C56.8 74.2, 55.8 76.4, 54 76 Z" fill="#11221C" />
+    <path d="M66 76 C89 71, 104 51, 96 27 C86 33, 73 50, 64 72 C63.2 74.2, 64.2 76.4, 66 76 Z" fill="#23476B" />
+    <path d="M44 77 C30 78, 19 72, 14 63 C25 65, 36 69, 46 75 C47 75.7, 45.8 77.1, 44 77 Z" fill="#1B6B50" />
+    <path d="M76 77 C90 78, 101 72, 106 63 C95 65, 84 69, 74 75 C73 75.7, 74.2 77.1, 76 77 Z" fill="#1B6B50" />
+    <path d="M22 93 C35 83, 49 85, 60 91 C71 97, 85 98, 98 88 C86 102, 72 101, 60 94 C48 87, 34 88, 22 93 Z" fill="#11221C" />
+    <path d="M26 98 C39 103, 50 97, 60 91 C70 85, 81 82, 93 86 C82 86, 71 89, 60 94 C49 99, 37 104, 26 98 Z" fill="#23476B" opacity="0.82" />
+  </g>
+  <line x1="126" y1="24" x2="126" y2="96" stroke="#D7DCD5" stroke-width="1.2" />
+  <text x="148" y="62" font-family="Georgia, 'Times New Roman', serif" font-size="38" fill="#11221C" letter-spacing="-0.5">
+    Imagination <tspan font-style="italic" fill="#23476B">Unbounded</tspan>
+  </text>
+  <text x="150" y="88" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#4D5E57" letter-spacing="3.2">
+    ONE-STROKE BOTANICAL ATELIER · NEHA
+  </text>
+</svg>

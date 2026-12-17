@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { ArrowUp } from 'lucide-react';
+import { MaisonLogo } from '@/components/brand/MaisonLogo';
 import { useStudio } from './StudioContext';
 
 export default function Footer() {
@@ -11,10 +12,8 @@ export default function Footer() {
     <footer className="border-t border-hairline bg-forest text-canvas">
       <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-12">
         <div className="md:col-span-5">
-          <p className="font-mono text-[0.6875rem] uppercase tracking-[0.22em] text-canvas/65">
-            Imagination Unbounded · Pune &amp; Hyderabad
-          </p>
-          <p className="mt-4 font-display text-3xl leading-snug md:text-4xl">
+          <MaisonLogo variant="dark" showSubtitle />
+          <p className="mt-5 font-display text-3xl leading-snug md:text-4xl">
             Botanical gouache originals, heirloom commissions &amp; intimate
             studio workshops.
           </p>

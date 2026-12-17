@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { MaisonLogo } from '@/components/brand/MaisonLogo';
 import { useStudio } from './StudioContext';
 
 const NAV_LINKS = [
@@ -24,15 +25,10 @@ export default function Nav() {
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-6">
         <Link
           href="/"
-          className="flex items-baseline gap-3 text-forest"
+          className="flex items-center text-forest"
           aria-label="Imagination Unbounded — Home"
         >
-          <span className="font-display text-2xl tracking-tight md:text-[1.75rem]">
-            Imagination <em className="italic text-cobalt">Unbounded</em>
-          </span>
-          <span className="hidden font-mono text-[0.625rem] uppercase tracking-[0.2em] text-slate lg:inline">
-            Maison · Neha
-          </span>
+          <MaisonLogo variant="light" />
         </Link>
 
         <nav className="hidden items-center gap-7 lg:flex">
